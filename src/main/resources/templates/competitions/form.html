@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"/><title>Competition Form</title><link rel="stylesheet" th:href="@{/css/style.css}"/></head>
+<body>
+<nav class="navbar"><a class="navbar-brand" th:href="@{/}">🏔 Winter Olympics</a>
+  <div class="nav-links"><a th:href="@{/competitions}">← Competitions</a></div></nav>
+<div class="container">
+  <div class="form-card">
+    <h1 th:text="${competition.id != null} ? 'Edit Competition' : 'New Competition'">Competition Form</h1>
+    <form th:action="${competition.id != null} ? @{/competitions/{id}(id=${competition.id})} : @{/competitions}"
+          th:object="${competition}" method="post">
+      <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+      <input type="hidden" th:field="*{id}"/>
+      <div class="form-group">
+        <label>Name *</label>
+        <input type="text" th:field="*{name}" class="form-control" th:classappend="${#fields.hasErrors('name')} ? 'is-invalid' : ''"/>
+        <div class="invalid-feedback" th:errors="*{name}"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Type *</label>
+          <select th:field="*{type}" class="form-control" id="typeSelect" onchange="toggleFields()">
+            <option value="">-- Select --</option>
+            <option th:each="t : ${types}" th:value="${t}" th:text="${t}">Type</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Gender *</label>
+          <select th:field="*{gender}" class="form-control">
+            <option value="">-- Select --</option>
+            <option th:each="g : ${genders}" th:value="${g}" th:text="${g}">Gender</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Min Age *</label>
+          <input type="number" th:field="*{minAge}" class="form-control" min="14" max="50"/>
+        </div>
+      </div>
+      <div id="slalomFields" class="type-fields">
+        <h3>Ski Slalom Settings</h3>
+        <div class="form-group">
+          <label>Qualifiers for Run 2</label>
+          <input type="number" th:field="*{qualifiersPerRun2}" class="form-control" min="1"/>
+        </div>
+      </div>
+      <div id="biathlonFields" class="type-fields">
+        <h3>Biathlon Settings</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Number of Laps</label>
+            <input type="number" th:field="*{numLaps}" class="form-control" min="1"/>
+          </div>
+          <div class="form-group">
+            <label>Shooting Stages</label>
+            <input type="number" th:field="*{shootingStages}" class="form-control" min="1"/>
+          </div>
+          <div class="form-group">
+            <label>Penalty (seconds/miss)</label>
+            <input type="number" th:field="*{penaltySeconds}" class="form-control" min="1"/>
+          </div>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a th:href="@{/competitions}" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+function toggleFields() {
+  const t = document.getElementById('typeSelect').value;
+  document.getElementById('slalomFields').style.display = t === 'SKI_SLALOM' ? 'block' : 'none';
+  document.getElementById('biathlonFields').style.display = t === 'BIATHLON' ? 'block' : 'none';
+}
+toggleFields();
+</script>
+</body></html>

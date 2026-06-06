@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"/><title>Slalom Ranking</title><link rel="stylesheet" th:href="@{/css/style.css}"/></head>
+<body>
+<nav class="navbar"><a class="navbar-brand" th:href="@{/}">🏔 Winter Olympics</a>
+  <div class="nav-links"><a th:href="@{/competitions}">← Competitions</a></div></nav>
+<div class="container">
+  <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+  <div class="page-header">
+    <h1>🎿 Ski Slalom: <span th:text="${competition?.name}">-</span></h1>
+    <a th:if="${isAdmin}" th:href="@{/slalom/{id}/run1/new(id=${competitionId})}" class="btn btn-primary">+ Add Run 1 Result</a>
+  </div>
+
+  <h2>Run 1 Ranking</h2>
+  <table class="table">
+    <thead><tr><th>Rank</th><th>Athlete</th><th>Run 1 Time</th><th>Status</th>
+      <th th:if="${isAdmin}">Run 2</th>
+    </tr></thead>
+    <tbody>
+      <tr th:each="r : ${run1Ranking}" th:classappend="${r.rank <= 3} ? 'medal-row' : ''">
+        <td><span th:text="${r.rank == 1} ? '1' : (${r.rank == 2} ? '2' : (${r.rank == 3} ? '3' : ${r.rank}))"></span></td>
+        <td th:text="${r.athleteName}">Name</td>
+        <td th:text="${r.run1Time}">-</td>
+        <td><span th:if="${r.dnfRun1}" class="badge badge-danger">DNF</span>
+            <span th:unless="${r.dnfRun1}" class="badge badge-success">Finished</span></td>
+        <td th:if="${isAdmin}">
+          <form th:if="${!r.dnfRun1 and r.run2Time == null and !r.dnfRun2}"
+                th:action="@{/slalom/{cid}/run2/{rid}(cid=${competitionId},rid=${r.id})}" method="post" style="display:flex;gap:0.3rem;align-items:center">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+            <input type="number" name="run2Time" step="0.001" min="0" placeholder="Time" class="form-control-sm" style="width:100px"/>
+            <label style="white-space:nowrap"><input type="checkbox" name="dnf" value="true"/> DNF</label>
+            <button type="submit" class="btn btn-sm btn-primary">Save</button>
+          </form>
+          <span th:if="${r.run2Time != null}" th:text="'Run 2: ' + ${r.run2Time}"></span>
+          <span th:if="${r.dnfRun2}" class="badge badge-danger">DNF Run2</span>
+        </td>
+      </tr>
+      <tr th:if="${#lists.isEmpty(run1Ranking)}"><td colspan="5" class="text-center">No results yet.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Final Ranking</h2>
+  <table class="table">
+    <thead><tr><th>Rank</th><th>Athlete</th><th>Run 1</th><th>Run 2</th><th>Total</th></tr></thead>
+    <tbody>
+      <tr th:each="r : ${finalRanking}" th:classappend="${r.rank <= 3} ? 'medal-row' : ''">
+        <td><span th:text="${r.rank == 1} ? '1' : (${r.rank == 2} ? '2' : (${r.rank == 3} ? '3' : ${r.rank}))"></span></td>
+        <td th:text="${r.athleteName}">-</td>
+        <td th:text="${r.run1Time}">-</td>
+        <td th:text="${r.run2Time}">-</td>
+        <td><strong th:text="${r.totalTime}">-</strong></td>
+      </tr>
+      <tr th:if="${#lists.isEmpty(finalRanking)}"><td colspan="5" class="text-center">No final results yet.</td></tr>
+    </tbody>
+  </table>
+</div>
+</body></html>

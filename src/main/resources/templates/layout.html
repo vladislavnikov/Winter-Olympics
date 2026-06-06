@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="${pageTitle} ?: 'Winter Olympics'">Winter Olympics</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <meta name="_csrf" th:content="${_csrf.token}"/>
+    <meta name="_csrf_header" th:content="${_csrf.headerName}"/>
+</head>
+<body>
+<nav class="navbar">
+    <a class="navbar-brand" th:href="@{/}">🏔 Winter Olympics</a>
+    <div class="nav-links">
+        <a th:href="@{/competitions}">Competitions</a>
+        <a th:href="@{/athletes}">Athletes</a>
+        <a th:href="@{/olympics/medals}">Medal Table</a>
+        <sec:authorize access="isAuthenticated()">
+            <a th:href="@{/athletes/me}">My Profile</a>
+            <form th:action="@{/logout}" method="post" style="display:inline">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <button type="submit" class="btn-link">Logout</button>
+            </form>
+        </sec:authorize>
+        <sec:authorize access="!isAuthenticated()">
+            <a th:href="@{/oauth2/authorization/keycloak}" class="btn-primary">Login</a>
+        </sec:authorize>
+    </div>
+</nav>
+
+<div class="container">
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error_msg}" class="alert alert-danger" th:text="${error_msg}"></div>
+    <div th:replace="${content}">Content goes here</div>
+</div>
+
+<footer>
+    <p>Winter Olympics Management System &copy; 2026</p>
+</footer>
+</body>
+</html>

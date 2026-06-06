@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"/><title>Athlete</title><link rel="stylesheet" th:href="@{/css/style.css}"/></head>
+<body>
+<nav class="navbar"><a class="navbar-brand" th:href="@{/}">Winter Olympics</a>
+  <div class="nav-links"><a th:href="@{/athletes}">← Athletes</a></div></nav>
+<div class="container">
+  <div class="detail-card">
+    <h1 th:text="${athlete.name}">Name</h1>
+    <div class="detail-grid">
+      <div><span class="label">Country</span><span th:text="${athlete.country ?: 'Not set'}">-</span></div>
+      <div><span class="label">Gender</span><span th:text="${athlete.gender ?: 'Not set'}">-</span></div>
+      <div><span class="label">Date of Birth</span><span th:text="${athlete.dateOfBirth ?: 'Not set'}">-</span></div>
+    </div>
+    <div class="form-actions">
+      <th:block th:if="${isAdmin}">
+        <a th:href="@{/athletes/{id}/edit(id=${athlete.id})}" class="btn btn-warning">Edit</a>
+        <form th:action="@{/athletes/{id}/delete(id=${athlete.id})}" method="post" style="display:inline">
+          <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+          <button type="submit" class="btn btn-danger" onclick="return confirm('Delete?')">Delete</button>
+        </form>
+      </th:block>
+      <th:block th:if="${isOwner != null and isOwner and !isAdmin}">
+        <a th:href="@{/athletes/me/edit}" class="btn btn-warning">Edit My Profile</a>
+      </th:block>
+      <a th:href="@{/athletes}" class="btn btn-secondary">← Back</a>
+    </div>
+  </div>
+</div>
+</body></html>

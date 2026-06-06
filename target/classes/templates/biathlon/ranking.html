@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"/><title>Biathlon Ranking</title><link rel="stylesheet" th:href="@{/css/style.css}"/></head>
+<body>
+<nav class="navbar"><a class="navbar-brand" th:href="@{/}">Winter Olympics</a>
+  <div class="nav-links"><a th:href="@{/competitions}">← Competitions</a></div></nav>
+<div class="container">
+  <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+  <div class="page-header">
+    <h1>Biathlon: <span th:text="${competition?.name}">-</span></h1>
+    <a th:if="${isAdmin}" th:href="@{/biathlon/{id}/result/new(id=${competitionId})}" class="btn btn-primary">+ Add Result</a>
+  </div>
+  <table class="table">
+    <thead><tr><th>Rank</th><th>Athlete</th><th>Ski Time</th><th>Misses</th><th>Penalty</th><th>Total</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr th:each="r : ${results}" th:classappend="${r.rank != null and r.rank <= 3} ? 'medal-row' : ''">
+        <td><span th:text="${r.rank == 1} ? '1' : (${r.rank == 2} ? '2' : (${r.rank == 3} ? '3' : ${r.rank}))"></span></td>
+        <td th:text="${r.athleteName}">-</td>
+        <td th:text="${r.skiTime}">-</td>
+        <td th:text="${r.missedShots}">-</td>
+        <td th:text="${r.penaltyTime != null} ? ${r.penaltyTime} + 's' : '-'">-</td>
+        <td><strong th:text="${r.totalTime}">-</strong></td>
+        <td><span th:if="${r.dnf}" class="badge badge-danger">DNF</span>
+            <span th:unless="${r.dnf}" class="badge badge-success">OK</span></td>
+      </tr>
+      <tr th:if="${#lists.isEmpty(results)}"><td colspan="7" class="text-center">No results yet.</td></tr>
+    </tbody>
+  </table>
+</div>
+</body></html>

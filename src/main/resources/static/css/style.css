@@ -1,0 +1,137 @@
+/* ===== RESET & VARIABLES ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary: #1a6fc4;
+  --primary-dark: #155ba0;
+  --navy: #0f3460;
+  --secondary: #6c757d;
+  --success: #28a745;
+  --danger: #dc3545;
+  --warning: #ffc107;
+  --bg: #eef2f7;
+  --white: #ffffff;
+  --card-shadow: 0 4px 16px rgba(0,0,0,0.10);
+  --radius: 10px;
+  --font: 'Segoe UI', system-ui, sans-serif;
+}
+
+body { font-family: var(--font); background: var(--bg); color: #1a1a2e; min-height: 100vh; }
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background: var(--navy);
+  color: white; padding: 0 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 60px; box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  position: sticky; top: 0; z-index: 100;
+}
+.navbar-brand { color: white; text-decoration: none; font-size: 1.3rem; font-weight: 700; }
+.nav-links { display: flex; gap: 1rem; align-items: center; }
+.nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.95rem; transition: color .2s; }
+.nav-links a:hover { color: white; }
+.btn-link { background: none; border: none; cursor: pointer; color: rgba(255,255,255,0.85); font-size: 0.95rem; padding: 0; }
+.btn-link:hover { color: white; }
+
+/* ===== CONTAINER ===== */
+.container { max-width: 1100px; margin: 2rem auto; padding: 0 1.5rem; }
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-block; padding: 0.5rem 1.2rem; border-radius: 6px;
+  font-size: 0.9rem; font-weight: 600; cursor: pointer; text-decoration: none;
+  border: none; transition: all .2s; white-space: nowrap;
+}
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+.btn-secondary { background: var(--secondary); color: white; }
+.btn-secondary:hover { background: #545b62; }
+.btn-warning { background: var(--warning); color: #333; }
+.btn-warning:hover { background: #e0a800; }
+.btn-danger { background: var(--danger); color: white; }
+.btn-danger:hover { background: #c82333; }
+.btn-sm { padding: 0.3rem 0.7rem; font-size: 0.8rem; }
+
+/* ===== ALERTS ===== */
+.alert { padding: 0.85rem 1.2rem; border-radius: var(--radius); margin-bottom: 1rem; font-weight: 500; }
+.alert-success { background: #d4edda; color: #155724; border-left: 4px solid var(--success); }
+.alert-danger  { background: #f8d7da; color: #721c24; border-left: 4px solid var(--danger); }
+
+/* ===== PAGE HEADER ===== */
+.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.page-header h1 { font-size: 1.8rem; color: var(--navy); }
+
+/* ===== TABLE ===== */
+.table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--card-shadow); }
+.table th { background: var(--navy); color: white; padding: 0.9rem 1rem; text-align: left; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.table td { padding: 0.8rem 1rem; border-bottom: 1px solid #e9ecef; font-size: 0.95rem; }
+.table tbody tr:hover { background: #f0f4f8; }
+.table tbody tr:last-child td { border-bottom: none; }
+.medal-row { background: #fffbe6 !important; }
+.text-center { text-align: center; }
+
+/* ===== FORM CARD ===== */
+.form-card { background: var(--white); border-radius: var(--radius); padding: 2rem; box-shadow: var(--card-shadow); max-width: 700px; margin: 0 auto; }
+.form-card h1 { margin-bottom: 1.5rem; color: var(--navy); }
+.form-group { margin-bottom: 1.2rem; }
+.form-group label { display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.9rem; color: #444; }
+.form-control { width: 100%; padding: 0.55rem 0.85rem; border: 2px solid #dee2e6; border-radius: 6px; font-size: 0.95rem; transition: border-color .2s; background: var(--white); }
+.form-control:focus { outline: none; border-color: var(--primary); }
+.form-control.is-invalid { border-color: var(--danger); }
+.form-control-sm { padding: 0.3rem 0.6rem; border: 1.5px solid #dee2e6; border-radius: 4px; font-size: 0.85rem; width: 120px; }
+.invalid-feedback { color: var(--danger); font-size: 0.82rem; margin-top: 0.25rem; }
+.form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+.form-actions { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+.type-fields { display: none; background: #f0f4f8; padding: 1.2rem; border-radius: 8px; margin-bottom: 1rem; border-left: 4px solid var(--primary); }
+.type-fields h3 { margin-bottom: 1rem; color: var(--primary); }
+
+/* ===== COMPETITION CARDS ===== */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+.comp-card { background: var(--white); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--card-shadow); transition: transform .2s; border-top: 4px solid var(--primary); }
+.comp-card:hover { transform: translateY(-3px); }
+.comp-type { display: inline-block; background: var(--primary); color: white; padding: 0.2rem 0.7rem; border-radius: 20px; font-size: 0.75rem; font-weight: 700; margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.comp-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--navy); }
+.comp-card p { font-size: 0.9rem; color: #666; margin-bottom: 0.3rem; }
+.card-actions { display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap; }
+.empty-state { grid-column: 1/-1; text-align: center; padding: 3rem; color: #999; font-size: 1.1rem; }
+
+/* ===== DETAIL CARD ===== */
+.detail-card { background: var(--white); border-radius: var(--radius); padding: 2rem; box-shadow: var(--card-shadow); }
+.detail-card h1 { margin-bottom: 1.5rem; color: var(--navy); }
+.detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.detail-grid div { background: #eef2f7; padding: 1rem; border-radius: 8px; }
+.label { display: block; font-size: 0.8rem; text-transform: uppercase; color: #999; margin-bottom: 0.3rem; }
+
+/* ===== BADGES ===== */
+.badge { display: inline-block; padding: 0.25rem 0.6rem; border-radius: 20px; font-size: 0.78rem; font-weight: 600; }
+.badge-success { background: #d4edda; color: #155724; }
+.badge-danger { background: #f8d7da; color: #721c24; }
+
+/* ===== HERO ===== */
+.hero { text-align: center; padding: 3rem 1rem; background: var(--navy); color: white; border-radius: var(--radius); margin-bottom: 2rem; }
+.hero h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+.hero p { font-size: 1.2rem; opacity: 0.85; margin-bottom: 1.5rem; }
+.hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* ===== STATS ===== */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+.stat-card { background: var(--white); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--card-shadow); text-align: center; border-top: 4px solid var(--primary); }
+.stat-card h3 { font-size: 0.85rem; color: #999; text-transform: uppercase; margin-bottom: 0.5rem; }
+.stat-value { font-size: 1.6rem; font-weight: 700; color: var(--primary); }
+
+/* ===== MEDAL TABLE ===== */
+.medal-table td:nth-child(3) { color: #B8860B; font-weight: 700; }
+.medal-table td:nth-child(4) { color: #808080; font-weight: 700; }
+.medal-table td:nth-child(5) { color: #8B4513; font-weight: 700; }
+
+/* ===== ERROR PAGE ===== */
+.error-page { text-align: center; padding: 4rem 1rem; background: var(--white); border-radius: var(--radius); box-shadow: var(--card-shadow); max-width: 600px; margin: 2rem auto; }
+.error-icon { font-size: 4rem; margin-bottom: 1rem; }
+.error-code { font-size: 5rem; font-weight: 900; color: var(--primary); line-height: 1; }
+.error-page h2 { font-size: 1.5rem; color: #333; margin: 0.5rem 0 1rem; }
+.error-message { color: #666; margin-bottom: 1rem; }
+.validation-errors ul { text-align: left; display: inline-block; color: var(--danger); margin: 0.5rem 0; }
+.error-details { color: #bbb; font-size: 0.8rem; margin-top: 0.5rem; }
+
+/* ===== FOOTER ===== */
+footer { text-align: center; padding: 1.5rem; color: #999; font-size: 0.85rem; margin-top: 3rem; }

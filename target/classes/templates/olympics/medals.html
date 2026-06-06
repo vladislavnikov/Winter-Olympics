@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"/><title>Medal Table</title><link rel="stylesheet" th:href="@{/css/style.css}"/></head>
+<body>
+<nav class="navbar"><a class="navbar-brand" th:href="@{/}">🏔 Winter Olympics</a>
+  <div class="nav-links"><a th:href="@{/}">Home</a><a th:href="@{/competitions}">Competitions</a></div></nav>
+<div class="container">
+  <div class="page-header"><h1>Medal Table</h1></div>
+  <table class="table medal-table">
+    <thead>
+      <tr><th>Rank</th><th>Country</th><th>1</th><th>2</th><th>3</th><th>Total</th></tr>
+    </thead>
+    <tbody>
+      <tr th:each="m, iter : ${medalTable}">
+        <td th:text="${iter.count}">1</td>
+        <td><strong th:text="${m.country}">Country</strong></td>
+        <td th:text="${m.gold}">0</td>
+        <td th:text="${m.silver}">0</td>
+        <td th:text="${m.bronze}">0</td>
+        <td><strong th:text="${m.total}">0</strong></td>
+      </tr>
+      <tr th:if="${#lists.isEmpty(medalTable)}"><td colspan="6" class="text-center">No medals awarded yet.</td></tr>
+    </tbody>
+  </table>
+</div>
+</body></html>

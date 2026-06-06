@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"/><title>Error 500</title>
+<link rel="stylesheet" th:href="@{/css/style.css}"/></head>
+<body>
+<nav class="navbar"><a class="navbar-brand" th:href="@{/}">🏔 Winter Olympics</a></nav>
+<div class="container">
+  <div class="error-page">
+    <h1 class="error-code">500</h1>
+    <h2>Server Error</h2>
+    <p class="error-message" th:text="${errorResponse?.message} ?: 'An unexpected error occurred on our end.'">An unexpected error occurred on our end.</p>
+    <div th:if="${errorResponse?.validationErrors}" class="validation-errors">
+      <ul><li th:each="e : ${errorResponse.validationErrors}" th:text="${e}"></li></ul>
+    </div>
+    <div class="error-details" th:if="${errorResponse}">
+      <small>Path: <span th:text="${errorResponse.path}">-</span> |
+             Time: <span th:text="${errorResponse.timestamp}">-</span></small>
+    </div>
+    <a th:href="@{/}" class="btn btn-primary" style="margin-top:1.5rem">← Back to Home</a>
+  </div>
+</div>
+</body></html>
